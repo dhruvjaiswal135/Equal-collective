@@ -1,0 +1,22 @@
+{
+  "name": "xray-system",
+  "version": "1.0.0",
+  "description": "X-Ray library and dashboard for debugging non-deterministic multi-step systems",
+  "private": true,
+  "workspaces": [
+    "packages/sdk",
+    "packages/backend",
+    "packages/frontend"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run build",
+    "build": "npm run build -w @xray/sdk && npm run build -w @xray/backend && npm run build -w @xray/frontend",
+    "dev": "concurrently \"npm run dev -w @xray/backend\" \"npm run dev -w @xray/frontend\"",
+    "test": "npm test -w @xray/sdk"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/uuid": "^10.0.0",
+    "concurrently": "^8.2.0"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "version": "0.2.0",
+  "tasks": [
+    {
+      "label": "Install Dependencies",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install"],
+      "problemMatcher": ["$npm"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Build SDK",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build", "-w", "@xray/sdk"],
+      "problemMatcher": ["$tsc"],
+      "dependsOn": ["Install Dependencies"]
+    },
+    {
+      "label": "Build All",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "problemMatcher": ["$tsc"],
+      "dependsOn": ["Build SDK"]
+    },
+    {
+      "label": "Start Backend",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev", "-w", "@xray/backend"],
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^(.*?)\\((\\d+):(\\d+)\\): (error|warning) (TS\\d+): (.*)$",
+          "file": 1,
+          "location": 2,
+          "message": 6
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*",
+          "endsPattern": "X-Ray Backend running"
+        }
+      }
+    },
+    {
+      "label": "Start Frontend",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev", "-w", "@xray/frontend"],
+      "isBackground": true,
+      "problemMatcher": {
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*",
+          "endsPattern": "Local:.*"
+        }
+      }
+    },
+    {
+      "label": "Start Both Servers",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
